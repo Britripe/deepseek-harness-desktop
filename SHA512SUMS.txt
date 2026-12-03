@@ -3,6 +3,22 @@ DeepSeek Harness 桌面版 · Windows x64 · 官方安装包校验值
 官方更新源：https://download.deepseek.com/dsh-desk/feeds/win-x64/nightly.yml
 官方更新日志：https://github.com/deepseek-ai/deepseek-harness/releases
 
+=================== 预发布 / ALPHA 通道 ===================
+
+0.2.3-alpha.3  (2026-11-28)
+----------------------------------------------------------------
+文件名  deepseek-harness-0.2.3-alpha.3-win-x64.exe
+大小    328473880
+
+MD5     eff2f8008ada48e11a7cd77750793c84
+SHA256  2a8c7499a35be3b98f3817e25d1a558ddeeaa43e6b3f7fb28cca201acce64df5
+SHA512  ASvnfqTY2VoFKnidUtWN8zLTvBj7wEJXanTY4a0SdN1tliLgePPkw94BHNAHvv2aekex0rYnvUHcHiuxr8QX1w==
+
+说明：alpha 预览版，仅发布在官方 nightly 路径，未进入任何自动更新通道；
+      正式版仍为 0.2.2-rc.5。MD5 与官方下载地址 ETag 一致。
+
+=================== 正式通道 ==============================
+
 ================================================================
 0.2.2-rc.5  (2026-11-18)
 ================================================================
