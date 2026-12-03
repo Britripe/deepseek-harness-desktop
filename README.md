@@ -96,6 +96,31 @@ $env:GH_TOKEN = 'ghp_xxx'
 | 0.2.1-rc.2 | 2026-10-17 | `deepseek-harness-0.2.1-rc.2-win-x64.exe` | 276.0 MiB | [v0.2.1-rc.2](https://github.com/Britripe/deepseek-harness-desktop/releases/tag/v0.2.1-rc.2) |
 | 0.2.0-rc.2 | 2026-09-29 | `deepseek-harness-0.2.0-rc.2-win-x64.exe` | 275.9 MiB | [v0.2.0-rc.2](https://github.com/Britripe/deepseek-harness-desktop/releases/tag/v0.2.0-rc.2) |
 
+## Alpha 通道（预发布）
+
+官方在 nightly 路径下也会发布 **alpha 预览版**，但它们**不进入任何自动更新通道**
+（`nightly.yml` 仍指向正式版 `0.2.2-rc.5`），普通用户通过应用内更新拿不到，
+只能手动拼版本化地址下载。本仓库单独归档这些预览版，以 GitHub **预发布（prerelease）** 形式发布，
+因此 **不会**影响 `/releases/latest` 指向的正式版本。
+
+| 版本 | 发布日期 | 安装包 | 大小 | Release |
+| --- | --- | --- | --- | --- |
+| 0.2.3-alpha.3 | 2026-11-28 | `deepseek-harness-0.2.3-alpha.3-win-x64.exe` | 313.3 MiB | [v0.2.3-alpha.3](https://github.com/Britripe/deepseek-harness-desktop/releases/tag/v0.2.3-alpha.3) |
+
+`0.2.3-alpha.3` 校验值：
+
+```
+大小    328473880
+MD5     eff2f8008ada48e11a7cd77750793c84
+SHA256  2a8c7499a35be3b98f3817e25d1a558ddeeaa43e6b3f7fb28cca201acce64df5
+SHA512  ASvnfqTY2VoFKnidUtWN8zLTvBj7wEJXanTY4a0SdN1tliLgePPkw94BHNAHvv2aekex0rYnvUHcHiuxr8QX1w==
+```
+
+> ⚠️ alpha 是预览版：功能与接口可能随时变更，稳定性不保证，**不建议用于生产或日常使用**。
+> `0.2.3-alpha.3` 需要 Node.js 24.22.3+，并移除了 Python PTC、`working_directory` 与委派 cwd 参数
+> （改用 `enter_worktree` / `exit_worktree`），Web/桌面客户端升级至 React 19。
+> 官方安装包地址：<https://download.deepseek.com/dsh-desk/bin/win-x64/deepseek-harness-0.2.3-alpha.3-win-x64.exe>
+
 > **未归档的中间版本**（归档时官方安装包已被后续版本覆盖、不再提供独立下载）：
 >
 > - `0.2.1-rc.4`（2026-10-28）—— 修复 ACP 模式下诊断输出混入 stdout
