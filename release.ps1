@@ -194,12 +194,13 @@ function Get-UpstreamReleaseNotes {
     $upstreamTag  = "dsh-v$Version"
     Write-Step "抓取官方发布说明 $upstreamRepo@$upstreamTag"
     try {
-        # 公开仓库，不需要令牌；失败不影响发布
-        $publicHeaders = @{
+        # 有令牌就用令牌（5000 次/小时），否则匿名只有 60 次/小时，容易撞限流
+        $upstreamHeaders = @{
             Accept       = 'application/vnd.github+json'
             'User-Agent' = $UserAgent
         }
-        $r = Invoke-RestMethod -Uri "$ApiRoot/repos/$upstreamRepo/releases/tags/$upstreamTag" -Headers $publicHeaders -TimeoutSec 30
+        if ($Token) { $upstreamHeaders['Authorization'] = "Bearer $Token" }
+        $r = Invoke-RestMethod -Uri "$ApiRoot/repos/$upstreamRepo/releases/tags/$upstreamTag" -Headers $upstreamHeaders -TimeoutSec 30
         if ($r.body) {
             Write-Ok "已获取官方更新说明（$($r.body.Length) 字符）"
             return [pscustomobject]@{ Body = $r.body; Url = $r.html_url }
