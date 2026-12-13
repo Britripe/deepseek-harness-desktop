@@ -9,18 +9,18 @@
 
 ## 下载
 
-**最新版本：`0.2.2-rc.5`**
+**最新版本：`0.3.0-rc.1`**
 
 | 项目 | 值 |
 | --- | --- |
 | 平台 | Windows x64 |
-| 文件名 | `deepseek-harness-0.2.2-rc.5-win-x64.exe` |
-| 大小 | 299,593,552 字节（285.7 MiB） |
+| 文件名 | `deepseek-harness-0.3.0-rc.1-win-x64.exe` |
+| 大小 | 311,474,648 字节（297.0 MiB） |
 
 本版本直链（永久有效）：
 
 ```
-https://github.com/Britripe/deepseek-harness-desktop/releases/download/v0.2.2-rc.5/deepseek-harness-0.2.2-rc.5-win-x64.exe
+https://github.com/Britripe/deepseek-harness-desktop/releases/download/v0.3.0-rc.1/deepseek-harness-0.3.0-rc.1-win-x64.exe
 ```
 
 最新版入口（始终指向最新 Release，可收藏）：
@@ -41,15 +41,15 @@ https://github.com/Britripe/deepseek-harness-desktop/releases/download/v0.2.2-rc
 
 ## 校验值
 
-### `0.2.2-rc.5`（最新）
+### `0.3.0-rc.1`（最新）
 
-`deepseek-harness-0.2.2-rc.5-win-x64.exe`
+`deepseek-harness-0.3.0-rc.1-win-x64.exe`
 
 ```
-大小    299593552
-MD5     02190dbda3adba4d82c7dfcf28ed2fb0
-SHA256  013e28bc8c714749331308386d814108336851914d243aa6bcfd14de1ab30923
-SHA512  wWySRp7Hk5gcH324jBxAc7KV0mniHzQDofyQexOJMIAWXBkgHTsRCr3IrdwX1XO8OIhDZsLYmve4mLxskikYIg==
+大小    311474648
+MD5     34018edb0796c55f5a5ebefb5982ad8f
+SHA256  e0e8f12f07121ea5205a31ae396bb527f26d1f6792480dcdaca32029b766ff14
+SHA512  uHDwdrAlSFAOWN6ZL7r7wxlxheD09/08gfqX7Z2buo376X1mw9QrJvO29unMXWhmPHyQMAQ8CWmSRbxbox4E2g==
 ```
 
 历史版本的完整校验值见 [`SHA512SUMS.txt`](SHA512SUMS.txt)。
@@ -57,14 +57,14 @@ SHA512  wWySRp7Hk5gcH324jBxAc7KV0mniHzQDofyQexOJMIAWXBkgHTsRCr3IrdwX1XO8OIhDZsLY
 其中 SHA-512 与官方更新源 `nightly.yml` 中声明的值一致；SHA-256 也与 GitHub 在资产上传后
 回报的 `digest` 一致；MD5 与官方**版本化地址**的 ETag 一致，可交叉验证。
 
-> ✅ `0.2.2-rc.5` 最初是 `stagingPercentage: 10` 的分阶段发布，2026-11-19 已全量放量
-> （变为 100）。`dsh-latest-windows-x64.exe` 的 ETag 已变为
-> `02190dbda3adba4d82c7dfcf28ed2fb0`，与本文档记录的 MD5 一致，交叉验证通过。
+> 注意：`0.3.0-rc.1` 官方为 `stagingPercentage: 30` 的分阶段发布（30%）。
+> 不过 `dsh-latest-windows-x64.exe` 的 ETag 已变为 `34018edb0796c55f5a5ebefb5982ad8f`，
+> 与本文件 MD5 一致，说明直链已切到本版本，已验证。
 
 PowerShell 校验：
 
 ```powershell
-Get-FileHash .\deepseek-harness-0.2.2-rc.5-win-x64.exe -Algorithm SHA256
+Get-FileHash .\deepseek-harness-0.3.0-rc.1-win-x64.exe -Algorithm SHA256
 ```
 
 ## 更新流程
@@ -88,6 +88,7 @@ $env:GH_TOKEN = 'ghp_xxx'
 
 | 版本 | 发布日期 | 安装包 | 大小 | Release |
 | --- | --- | --- | --- | --- |
+| 0.3.0-rc.1 | 2026-12-12 | `deepseek-harness-0.3.0-rc.1-win-x64.exe` | 297.0 MiB | [v0.3.0-rc.1](https://github.com/Britripe/deepseek-harness-desktop/releases/tag/v0.3.0-rc.1) |
 | 0.2.2-rc.5 | 2026-11-18 | `deepseek-harness-0.2.2-rc.5-win-x64.exe` | 285.7 MiB | [v0.2.2-rc.5](https://github.com/Britripe/deepseek-harness-desktop/releases/tag/v0.2.2-rc.5) |
 | 0.2.2-rc.3 | 2026-11-13 | `deepseek-harness-0.2.2-rc.3-win-x64.exe` | 285.7 MiB | [v0.2.2-rc.3](https://github.com/Britripe/deepseek-harness-desktop/releases/tag/v0.2.2-rc.3) |
 | 0.2.2-rc.1 | 2026-11-04 | `deepseek-harness-0.2.2-rc.1-win-x64.exe` | 279.8 MiB | [v0.2.2-rc.1](https://github.com/Britripe/deepseek-harness-desktop/releases/tag/v0.2.2-rc.1) |
@@ -98,10 +99,9 @@ $env:GH_TOKEN = 'ghp_xxx'
 
 ## Alpha 通道（预发布）
 
-官方在 nightly 路径下也会发布 **alpha 预览版**，但它们**不进入任何自动更新通道**
-（`nightly.yml` 仍指向正式版 `0.2.2-rc.5`），普通用户通过应用内更新拿不到，
-只能手动拼版本化地址下载。本仓库单独归档这些预览版，以 GitHub **预发布（prerelease）** 形式发布，
-因此 **不会**影响 `/releases/latest` 指向的正式版本。
+官方在 nightly 路径下也会发布 **alpha 预览版**，但它们**不进入任何自动更新通道**，
+普通用户通过应用内更新拿不到，只能手动拼版本化地址下载。本仓库单独归档这些预览版，
+以 GitHub **预发布（prerelease）** 形式发布，因此 **不会**影响 `/releases/latest` 指向的正式版本。
 
 | 版本 | 发布日期 | 安装包 | 大小 | Release |
 | --- | --- | --- | --- | --- |
@@ -117,8 +117,6 @@ SHA512  ASvnfqTY2VoFKnidUtWN8zLTvBj7wEJXanTY4a0SdN1tliLgePPkw94BHNAHvv2aekex0rYn
 ```
 
 > ⚠️ alpha 是预览版：功能与接口可能随时变更，稳定性不保证，**不建议用于生产或日常使用**。
-> `0.2.3-alpha.3` 需要 Node.js 24.22.3+，并移除了 Python PTC、`working_directory` 与委派 cwd 参数
-> （改用 `enter_worktree` / `exit_worktree`），Web/桌面客户端升级至 React 19。
 > 官方安装包地址：<https://download.deepseek.com/dsh-desk/bin/win-x64/deepseek-harness-0.2.3-alpha.3-win-x64.exe>
 
 > **未归档的中间版本**（归档时官方安装包已被后续版本覆盖、不再提供独立下载）：
@@ -126,6 +124,7 @@ SHA512  ASvnfqTY2VoFKnidUtWN8zLTvBj7wEJXanTY4a0SdN1tliLgePPkw94BHNAHvv2aekex0rYn
 > - `0.2.1-rc.4`（2026-10-28）—— 修复 ACP 模式下诊断输出混入 stdout
 > - `0.2.2-rc.2`（2026-11-11）—— Git Worktree 审阅、具名多层子代理 / AgentTeam、网页搜索默认改 DeepSeek Search API 等大变更
 > - `0.2.2-rc.4`（2026-11-17）—— 修复 LiveShare 在桌面端无法创建分享；优化模型收到异常响应时的处理
+> - **整个 0.2.3 系列**（alpha.1 ～ alpha.4，2026-11-22 ～ 12-05）—— 未发布正式版即被 0.3.0 取代；alpha.2 / alpha.3 曾有桌面端安装包，alpha.4 只有 CLI
 
 > **关于 `0.2.2-rc.3` 的历史警告**：该版本发布初期为 10% 分阶段发布，当时 `dsh-latest` 仍指向 rc.2。
 > 2026-11-14 官方已全量放量（`stagingPercentage` 变为 100），`dsh-latest` 的 ETag 与归档文件的 MD5
