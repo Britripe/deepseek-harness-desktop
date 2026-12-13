@@ -14,10 +14,23 @@ MD5     eff2f8008ada48e11a7cd77750793c84
 SHA256  2a8c7499a35be3b98f3817e25d1a558ddeeaa43e6b3f7fb28cca201acce64df5
 SHA512  ASvnfqTY2VoFKnidUtWN8zLTvBj7wEJXanTY4a0SdN1tliLgePPkw94BHNAHvv2aekex0rYnvUHcHiuxr8QX1w==
 
-说明：alpha 预览版，仅发布在官方 nightly 路径，未进入任何自动更新通道；
-      正式版仍为 0.2.2-rc.5。MD5 与官方下载地址 ETag 一致。
+说明：alpha 预览版，仅发布在官方 nightly 路径，未进入任何自动更新通道。
+      整个 0.2.3 系列未发布正式版即被 0.3.0 取代。
 
 =================== 正式通道 ==============================
+
+================================================================
+0.3.0-rc.1  (2026-12-12)
+================================================================
+文件名  deepseek-harness-0.3.0-rc.1-win-x64.exe
+大小    311474648
+
+MD5     34018edb0796c55f5a5ebefb5982ad8f
+SHA256  e0e8f12f07121ea5205a31ae396bb527f26d1f6792480dcdaca32029b766ff14
+SHA512  uHDwdrAlSFAOWN6ZL7r7wxlxheD09/08gfqX7Z2buo376X1mw9QrJvO29unMXWhmPHyQMAQ8CWmSRbxbox4E2g==
+
+说明：官方为 stagingPercentage=30 的分阶段发布（30%），
+      dsh-latest 的 ETag 已变为 34018edb0796c55f5a5ebefb5982ad8f，与本文件 MD5 一致，已验证。
 
 ================================================================
 0.2.2-rc.5  (2026-11-18)
@@ -29,9 +42,9 @@ MD5     02190dbda3adba4d82c7dfcf28ed2fb0
 SHA256  013e28bc8c714749331308386d814108336851914d243aa6bcfd14de1ab30923
 SHA512  wWySRp7Hk5gcH324jBxAc7KV0mniHzQDofyQexOJMIAWXBkgHTsRCr3IrdwX1XO8OIhDZsLYmve4mLxskikYIg==
 
-说明：2026-11-19 已全量放量（stagingPercentage=100），
-      dsh-latest 的 ETag 已变为 02190dbda3adba4d82c7dfcf28ed2fb0，与本文件 MD5 一致，已验证；
-      官方 GitHub Release 说明与 npm 包均已发布。
+说明：归档的是 nightly 构建（299593552）。
+      官方 stable 通道另有一份 0.2.2-rc.5（299594368，ETag 66dcffff1cb6209f4e1a7c0e12178e61），
+      两者版本号相同但二进制不同。
 
 ================================================================
 0.2.2-rc.3  (2026-11-13)
@@ -42,9 +55,6 @@ SHA512  wWySRp7Hk5gcH324jBxAc7KV0mniHzQDofyQexOJMIAWXBkgHTsRCr3IrdwX1XO8OIhDZsLY
 MD5     a00249bd408a1341c8c453294c03c506
 SHA256  786c9b26050c35b62c7be6a01dee2541dc1c2c5d9bd5f2dbe77beeeb8d50704e
 SHA512  GiJf8kx+C7eoiZ0xQSYBcTyh5xmXQl+vh63U6uSm963McK1AkMgB8PydzuekWdUY7hyURvhVMHANM4pn+tCKzQ==
-
-说明：发布初期为 stagingPercentage=10，2026-11-14 已全量放量；
-      dsh-latest 的 ETag 已变为 a00249bd408a1341c8c453294c03c506，与本文件 MD5 一致，已验证。
 
 ================================================================
 0.2.2-rc.1  (2026-11-04)
