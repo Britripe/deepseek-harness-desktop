@@ -150,16 +150,70 @@ function Test-AssetHash {
     return ($actual -eq $ExpectedBase64)
 }
 
+# 安全地取 HTTP 状态码：网络级异常（DNS/超时/连接重置）在 PS7 下没有 .Response 属性，
+# 直接访问会在 StrictMode 下抛出 "找不到属性 Response"，把真正的错误盖掉。
+function Get-HttpStatus {
+    param($ErrorRecord)
+    try {
+        $ex = $ErrorRecord.Exception
+        if ($ex -and $ex.PSObject.Properties['Response'] -and $ex.Response) {
+            return [int]$ex.Response.StatusCode
+        }
+    } catch { }
+    return 0
+}
+
+# 带重试的 GitHub API 调用：网络抖动（TLS 握手被中断 → HTTP 0）、429、5xx 自动重试
+function Invoke-GitHubApi {
+    param(
+        [string]$Uri,
+        [hashtable]$Headers,
+        [string]$Method = 'Get',
+        $Body = $null,
+        [string]$ContentType = 'application/json; charset=utf-8',
+        [int]$TimeoutSec = 30,
+        [int]$MaxAttempts = 4
+    )
+    $attempt = 0
+    while ($true) {
+        $attempt++
+        try {
+            $callParams = @{
+                Uri        = $Uri
+                Headers    = $Headers
+                Method     = $Method
+                TimeoutSec = $TimeoutSec
+            }
+            if ($null -ne $Body) {
+                $callParams['Body'] = $Body
+                $callParams['ContentType'] = $ContentType
+            }
+            return Invoke-RestMethod @callParams
+        } catch {
+            $status = Get-HttpStatus $_
+            $retryable = ($status -eq 0) -or ($status -eq 429) -or ($status -ge 500)
+            if (-not $retryable -or $attempt -ge $MaxAttempts) { throw }
+            $delay = [math]::Min(8, [math]::Pow(2, $attempt))
+            Write-Warn "GitHub API 失败（HTTP $status），${delay} 秒后重试（第 $attempt/$MaxAttempts 次）"
+            Start-Sleep -Seconds $delay
+        }
+    }
+}
+
 # ---------- 3. 确保仓库存在 ----------
 function Confirm-Repo {
     param([hashtable]$Headers, [string]$FullName)
     Write-Step "检查仓库 $FullName"
     try {
-        $null = Invoke-RestMethod -Uri "$ApiRoot/repos/$FullName" -Headers $Headers -Method Get -TimeoutSec 30
+        $null = Invoke-GitHubApi -Uri "$ApiRoot/repos/$FullName" -Headers $Headers -Method Get -TimeoutSec 30
         Write-Ok '仓库已存在'
         return
     } catch {
-        if ($_.Exception.Response.StatusCode.value__ -ne 404) { throw }
+        $status = Get-HttpStatus $_
+        if ($status -ne 404) {
+            Write-Warn "检查仓库失败（HTTP $status）：$($_.Exception.Message)"
+            throw
+        }
     }
     $parts = $FullName -split '/'
     if ($parts.Count -ne 2) { throw "仓库格式应为 owner/name，收到：$FullName" }
@@ -172,7 +226,7 @@ function Confirm-Repo {
         has_wiki    = $false
     } | ConvertTo-Json
     $bodyBytes = [System.Text.Encoding]::UTF8.GetBytes($body)
-    $null = Invoke-RestMethod -Uri "$ApiRoot/user/repos" -Headers $Headers -Method Post -Body $bodyBytes -ContentType 'application/json; charset=utf-8' -TimeoutSec 60
+    $null = Invoke-GitHubApi -Uri "$ApiRoot/user/repos" -Headers $Headers -Method Post -Body $bodyBytes -ContentType 'application/json; charset=utf-8' -TimeoutSec 60
     Write-Ok "已创建 $FullName"
 }
 
@@ -180,9 +234,9 @@ function Confirm-Repo {
 function Get-ExistingRelease {
     param([hashtable]$Headers, [string]$FullName, [string]$Tag)
     try {
-        return Invoke-RestMethod -Uri "$ApiRoot/repos/$FullName/releases/tags/$Tag" -Headers $Headers -Method Get -TimeoutSec 30
+        return Invoke-GitHubApi -Uri "$ApiRoot/repos/$FullName/releases/tags/$Tag" -Headers $Headers -Method Get -TimeoutSec 30
     } catch {
-        if ($_.Exception.Response.StatusCode.value__ -eq 404) { return $null }
+        if ((Get-HttpStatus $_) -eq 404) { return $null }
         throw
     }
 }
@@ -200,7 +254,7 @@ function Get-UpstreamReleaseNotes {
             'User-Agent' = $UserAgent
         }
         if ($Token) { $upstreamHeaders['Authorization'] = "Bearer $Token" }
-        $r = Invoke-RestMethod -Uri "$ApiRoot/repos/$upstreamRepo/releases/tags/$upstreamTag" -Headers $upstreamHeaders -TimeoutSec 30
+        $r = Invoke-GitHubApi -Uri "$ApiRoot/repos/$upstreamRepo/releases/tags/$upstreamTag" -Headers $upstreamHeaders -TimeoutSec 30
         if ($r.body) {
             Write-Ok "已获取官方更新说明（$($r.body.Length) 字符）"
             return [pscustomobject]@{ Body = $r.body; Url = $r.html_url }
@@ -208,9 +262,8 @@ function Get-UpstreamReleaseNotes {
         Write-Warn '官方 Release 正文为空'
         return $null
     } catch {
-        $code = 0
-        if ($_.Exception.Response) { $code = [int]$_.Exception.Response.StatusCode }
-        Write-Warn "未能获取官方更新说明（HTTP $code），仅写入本地生成的信息"
+        $code = Get-HttpStatus $_
+        Write-Warn "未能获取官方更新说明（HTTP $code）：$($_.Exception.Message)，仅写入本地生成的信息"
         return $null
     }
 }
@@ -305,7 +358,7 @@ SHA512(base64): $($official.Sha512)
     } | ConvertTo-Json
     # PS 5.1 用 -Body 传字符串会按 ANSI 编码发送，含中文时 GitHub 报 Problems parsing JSON
     $bodyBytes = [System.Text.Encoding]::UTF8.GetBytes($body)
-    $existing = Invoke-RestMethod -Uri "$ApiRoot/repos/$Repo/releases" -Headers $headers -Method Post -Body $bodyBytes -ContentType 'application/json; charset=utf-8' -TimeoutSec 60
+    $existing = Invoke-GitHubApi -Uri "$ApiRoot/repos/$Repo/releases" -Headers $headers -Method Post -Body $bodyBytes -ContentType 'application/json; charset=utf-8' -TimeoutSec 60
     Write-Ok "Release 已创建：$($existing.html_url)"
 } else {
     Write-Ok "Release $($official.Tag) 已存在"
