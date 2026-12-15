@@ -20,6 +20,18 @@ SHA512  ASvnfqTY2VoFKnidUtWN8zLTvBj7wEJXanTY4a0SdN1tliLgePPkw94BHNAHvv2aekex0rYn
 =================== 正式通道 ==============================
 
 ================================================================
+0.3.0-rc.2  (2026-12-14)
+================================================================
+文件名  deepseek-harness-0.3.0-rc.2-win-x64.exe
+大小    312603688
+
+MD5     b77388b02c6c2f641c5916193860edf7
+SHA256  4fe6938d392f2620ef1b80542ddbff8ad6a23893356a255e5ef1e495cb7b2dd9
+SHA512  NZ65rWC/sdicOeSLc57jshUH9ELEtakAJBkWCgR9IoEXKX/8ovks6DuJlNZ7UOp+ASKtGMRp5a4mC5FLKUQISw==
+
+说明：stagingPercentage=100（全量），dsh-latest ETag 与 MD5 一致（b77388b0…edf7）。
+
+================================================================
 0.3.0-rc.1  (2026-12-12)
 ================================================================
 文件名  deepseek-harness-0.3.0-rc.1-win-x64.exe
@@ -28,9 +40,6 @@ SHA512  ASvnfqTY2VoFKnidUtWN8zLTvBj7wEJXanTY4a0SdN1tliLgePPkw94BHNAHvv2aekex0rYn
 MD5     34018edb0796c55f5a5ebefb5982ad8f
 SHA256  e0e8f12f07121ea5205a31ae396bb527f26d1f6792480dcdaca32029b766ff14
 SHA512  uHDwdrAlSFAOWN6ZL7r7wxlxheD09/08gfqX7Z2buo376X1mw9QrJvO29unMXWhmPHyQMAQ8CWmSRbxbox4E2g==
-
-说明：官方为 stagingPercentage=30 的分阶段发布（30%），
-      dsh-latest 的 ETag 已变为 34018edb0796c55f5a5ebefb5982ad8f，与本文件 MD5 一致，已验证。
 
 ================================================================
 0.2.2-rc.5  (2026-11-18)
