@@ -9,18 +9,18 @@
 
 ## 下载
 
-**最新版本：`0.3.0-rc.2`**
+**最新版本：`0.3.0-rc.3`**
 
 | 项目 | 值 |
 | --- | --- |
 | 平台 | Windows x64 |
-| 文件名 | `deepseek-harness-0.3.0-rc.2-win-x64.exe` |
-| 大小 | 312,603,688 字节（298.1 MiB） |
+| 文件名 | `deepseek-harness-0.3.0-rc.3-win-x64.exe` |
+| 大小 | 312,768,240 字节（298.3 MiB） |
 
 本版本直链（永久有效）：
 
 ```
-https://github.com/Britripe/deepseek-harness-desktop/releases/download/v0.3.0-rc.2/deepseek-harness-0.3.0-rc.2-win-x64.exe
+https://github.com/Britripe/deepseek-harness-desktop/releases/download/v0.3.0-rc.3/deepseek-harness-0.3.0-rc.3-win-x64.exe
 ```
 
 最新版入口（始终指向最新 Release，可收藏）：
@@ -41,15 +41,15 @@ https://github.com/Britripe/deepseek-harness-desktop/releases/download/v0.3.0-rc
 
 ## 校验值
 
-### `0.3.0-rc.2`（最新）
+### `0.3.0-rc.3`（最新）
 
-`deepseek-harness-0.3.0-rc.2-win-x64.exe`
+`deepseek-harness-0.3.0-rc.3-win-x64.exe`
 
 ```
-大小    312603688
-MD5     b77388b02c6c2f641c5916193860edf7
-SHA256  4fe6938d392f2620ef1b80542ddbff8ad6a23893356a255e5ef1e495cb7b2dd9
-SHA512  NZ65rWC/sdicOeSLc57jshUH9ELEtakAJBkWCgR9IoEXKX/8ovks6DuJlNZ7UOp+ASKtGMRp5a4mC5FLKUQISw==
+大小    312768240
+MD5     6ab7505d876031f09194eaf9af7a21a8
+SHA256  c1aa5be8febe858da8ced39e400efe841e3b07e3db2d8858b8b181b5f2a10593
+SHA512  opX24EjsIhQxqQ1itNY2ICHNgUv4G1HCIW4IghYnkUYDsqrClusLOLfJeFDLTR2t7r0Gj8QrEhuNiUVScV0WkA==
 ```
 
 历史版本的完整校验值见 [`SHA512SUMS.txt`](SHA512SUMS.txt)。
@@ -57,10 +57,14 @@ SHA512  NZ65rWC/sdicOeSLc57jshUH9ELEtakAJBkWCgR9IoEXKX/8ovks6DuJlNZ7UOp+ASKtGMRp
 其中 SHA-512 与官方更新源 `nightly.yml` 中声明的值一致；SHA-256 也与 GitHub 在资产上传后
 回报的 `digest` 一致；MD5 与官方**版本化地址**的 ETag 一致，可交叉验证。
 
+> 注意：`0.3.0-rc.3` 官方为 `stagingPercentage: 10` 的分阶段发布（10%）。
+> 不过 `dsh-latest-windows-x64.exe` 的 ETag 已变为 `6ab7505d876031f09194eaf9af7a21a8`，
+> 与归档文件 MD5 一致，说明直链已指向本版本。
+
 PowerShell 校验：
 
 ```powershell
-Get-FileHash .\deepseek-harness-0.3.0-rc.2-win-x64.exe -Algorithm SHA256
+Get-FileHash .\deepseek-harness-0.3.0-rc.3-win-x64.exe -Algorithm SHA256
 ```
 
 ## 更新流程
@@ -84,6 +88,7 @@ $env:GH_TOKEN = 'ghp_xxx'
 
 | 版本 | 发布日期 | 安装包 | 大小 | Release |
 | --- | --- | --- | --- | --- |
+| 0.3.0-rc.3 | 2026-12-16 | `deepseek-harness-0.3.0-rc.3-win-x64.exe` | 298.3 MiB | [v0.3.0-rc.3](https://github.com/Britripe/deepseek-harness-desktop/releases/tag/v0.3.0-rc.3) |
 | 0.3.0-rc.2 | 2026-12-14 | `deepseek-harness-0.3.0-rc.2-win-x64.exe` | 298.1 MiB | [v0.3.0-rc.2](https://github.com/Britripe/deepseek-harness-desktop/releases/tag/v0.3.0-rc.2) |
 | 0.3.0-rc.1 | 2026-12-12 | `deepseek-harness-0.3.0-rc.1-win-x64.exe` | 297.0 MiB | [v0.3.0-rc.1](https://github.com/Britripe/deepseek-harness-desktop/releases/tag/v0.3.0-rc.1) |
 | 0.2.2-rc.5 | 2026-11-18 | `deepseek-harness-0.2.2-rc.5-win-x64.exe` | 285.7 MiB | [v0.2.2-rc.5](https://github.com/Britripe/deepseek-harness-desktop/releases/tag/v0.2.2-rc.5) |
@@ -124,5 +129,5 @@ SHA512  ASvnfqTY2VoFKnidUtWN8zLTvBj7wEJXanTY4a0SdN1tliLgePPkw94BHNAHvv2aekex0rYn
 > - **整个 0.2.3 系列**（alpha.1 ～ alpha.4，2026-11-22 ～ 12-05）—— 未发布正式版即被 0.3.0 取代；alpha.2 / alpha.3 曾有桌面端安装包，alpha.4 只有 CLI
 > - `0.3.0-alpha.1`（2026-12-11）—— 仅 CLI/npm，无桌面端安装包
 
-> **关于历史分阶段发布的说明**：`0.2.2-rc.3` 与 `0.3.0-rc.1` 发布初期分别为 10%/30% 分阶段发布，
-> 之后的检查均确认官方已全量放量，`dsh-latest` 的 ETag 与归档文件 MD5 一致，已验证无误。
+> **关于历史分阶段发布的说明**：`0.2.2-rc.3`、`0.3.0-rc.1` 与 `0.3.0-rc.3` 发布初期分别为 10%/30%/10%
+> 分阶段发布，`dsh-latest` 的 ETag 与归档文件 MD5 均已核对一致，已验证。
