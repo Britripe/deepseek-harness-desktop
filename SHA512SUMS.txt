@@ -20,6 +20,18 @@ SHA512  ASvnfqTY2VoFKnidUtWN8zLTvBj7wEJXanTY4a0SdN1tliLgePPkw94BHNAHvv2aekex0rYn
 =================== 正式通道 ==============================
 
 ================================================================
+0.3.0-rc.4  (2026-12-17)
+================================================================
+文件名  deepseek-harness-0.3.0-rc.4-win-x64.exe
+大小    312770288
+
+MD5     1ca31472955df8d4e0fab90185646262
+SHA256  3fecf421897df50603e2a559ca900212b5274d629ab2621dba8c64478a5d2e0f
+SHA512  v17xQYa8xEJT+McY7D4PJmrMO/Rz+R2h447gAtECY1OVO8AWh10tzFqEKc9I43Xhi7uU5r9MXpazyGZEAhls2A==
+
+说明：stagingPercentage=100（全量），dsh-latest ETag 与 MD5 一致（1ca31472…6262）。
+
+================================================================
 0.3.0-rc.3  (2026-12-16)
 ================================================================
 文件名  deepseek-harness-0.3.0-rc.3-win-x64.exe
