@@ -9,18 +9,18 @@
 
 ## 下载
 
-**最新版本：`0.3.0-rc.5`**
+**最新版本：`0.4.0-rc.1`**
 
 | 项目 | 值 |
 | --- | --- |
 | 平台 | Windows x64 |
-| 文件名 | `deepseek-harness-0.3.0-rc.5-win-x64.exe` |
-| 大小 | 312,752,944 字节（298.3 MiB） |
+| 文件名 | `deepseek-harness-0.4.0-rc.1-win-x64.exe` |
+| 大小 | 313,304,568 字节（298.8 MiB） |
 
 本版本直链（永久有效）：
 
 ```
-https://github.com/Britripe/deepseek-harness-desktop/releases/download/v0.3.0-rc.5/deepseek-harness-0.3.0-rc.5-win-x64.exe
+https://github.com/Britripe/deepseek-harness-desktop/releases/download/v0.4.0-rc.1/deepseek-harness-0.4.0-rc.1-win-x64.exe
 ```
 
 最新版入口（始终指向最新 Release，可收藏）：
@@ -41,15 +41,15 @@ https://github.com/Britripe/deepseek-harness-desktop/releases/download/v0.3.0-rc
 
 ## 校验值
 
-### `0.3.0-rc.5`（最新）
+### `0.4.0-rc.1`（最新）
 
-`deepseek-harness-0.3.0-rc.5-win-x64.exe`
+`deepseek-harness-0.4.0-rc.1-win-x64.exe`
 
 ```
-大小    312752944
-MD5     1fb343989d7a5781747a630e562c3402
-SHA256  1120cc9f3b0f3e115605cce5405c8786edacf31c406aa578e9baac1e51c0b83e
-SHA512  4yCg1u5eZXULCDoK/B628OdpjNvcCWxz1aKSPz2rjsPCGxCPwSFj8DII0vpZb49oniVvpO3u+Embvk47gbeiXA==
+大小    313304568
+MD5     920b5bcb7902928b17d781b35a1c1400
+SHA256  7c958eaca7f116af43b3a22cfefa0f432dbddcbb7db39c7ac277cfe906792a24
+SHA512  eswAw7EoxHDXS002MVh/NzZAjfIYPGiaDCxJ3ElzQepsGsalbQHPbVnB/dsrl9Q9tGTtXZGaHKFR2yR52FpKVQ==
 ```
 
 历史版本的完整校验值见 [`SHA512SUMS.txt`](SHA512SUMS.txt)。
@@ -60,7 +60,7 @@ SHA512  4yCg1u5eZXULCDoK/B628OdpjNvcCWxz1aKSPz2rjsPCGxCPwSFj8DII0vpZb49oniVvpO3u
 PowerShell 校验：
 
 ```powershell
-Get-FileHash .\deepseek-harness-0.3.0-rc.5-win-x64.exe -Algorithm SHA256
+Get-FileHash .\deepseek-harness-0.4.0-rc.1-win-x64.exe -Algorithm SHA256
 ```
 
 ## 更新流程
@@ -78,12 +78,14 @@ $env:GH_TOKEN = 'ghp_xxx'
 可选参数：`-Repo owner/name`、`-Force`（已存在也补齐资产）、`-Token`、`-NoProxy`。
 
 > 脚本会自动沿用 Windows 系统代理（curl 本身不读取系统代理设置）。若代理反而导致失败，
-> 加 `-NoProxy` 走直连。API 调用带重试，网络抖动（TLS 握手中断等）会自动重试。
+> 加 `-NoProxy` 走直连。API 调用带重试，网络抖动（TLS 握手中断等）会自动重试；
+> 大文件上传经代理失败时会自动回退直连重试一次。
 
 ## 版本记录
 
 | 版本 | 发布日期 | 安装包 | 大小 | Release |
 | --- | --- | --- | --- | --- |
+| 0.4.0-rc.1 | 2026-12-26 | `deepseek-harness-0.4.0-rc.1-win-x64.exe` | 298.8 MiB | [v0.4.0-rc.1](https://github.com/Britripe/deepseek-harness-desktop/releases/tag/v0.4.0-rc.1) |
 | 0.3.0-rc.5 | 2026-12-23 | `deepseek-harness-0.3.0-rc.5-win-x64.exe` | 298.3 MiB | [v0.3.0-rc.5](https://github.com/Britripe/deepseek-harness-desktop/releases/tag/v0.3.0-rc.5) |
 | 0.3.0-rc.4 | 2026-12-17 | `deepseek-harness-0.3.0-rc.4-win-x64.exe` | 298.3 MiB | [v0.3.0-rc.4](https://github.com/Britripe/deepseek-harness-desktop/releases/tag/v0.3.0-rc.4) |
 | 0.3.0-rc.3 | 2026-12-16 | `deepseek-harness-0.3.0-rc.3-win-x64.exe` | 298.3 MiB | [v0.3.0-rc.3](https://github.com/Britripe/deepseek-harness-desktop/releases/tag/v0.3.0-rc.3) |
@@ -136,6 +138,7 @@ SHA512  ASvnfqTY2VoFKnidUtWN8zLTvBj7wEJXanTY4a0SdN1tliLgePPkw94BHNAHvv2aekex0rYn
 > - `0.2.2-rc.4`（2026-11-17）—— 修复 LiveShare 在桌面端无法创建分享；优化模型收到异常响应时的处理
 > - **整个 0.2.3 系列**（alpha.1 ～ alpha.4，2026-11-22 ～ 12-05）—— 未发布正式版即被 0.3.0 取代；alpha.2 / alpha.3 曾有桌面端安装包，alpha.4 只有 CLI
 > - `0.3.0-alpha.1`（2026-12-11）—— 仅 CLI/npm，无桌面端安装包
+> - `0.4.0-alpha.2`、`0.4.0-alpha.3`（2026-12-26）—— 未单独归档
 
 > **关于历史分阶段发布的说明**：部分版本发布初期为 10%～30% 分阶段发布（如 `0.2.2-rc.3`、`0.3.0-rc.1`、
 > `0.3.0-rc.3`），`dsh-latest` 的 ETag 与归档文件 MD5 均已核对一致，已验证。
