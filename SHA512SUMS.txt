@@ -15,7 +15,7 @@ SHA256  22f5e2bba7cfb66138c731dcbe562c17058a3f6a91b8bfa5953fb06479e8d06d
 SHA512  KnwM6xoxU4QsRRYa76hNi4yChhi/RM8zQJm+CeNEm/AMjzHz/WgOW4bwViffO4YBI/Bz0+gB93L6/Tp+DzSVig==
 
 说明：0.4.0 系列首个 alpha 预览版，仅发布在官方 nightly 路径，
-      未进入任何自动更新通道；正式版仍为 0.3.0-rc.5。
+      未进入任何自动更新通道；正式版仍为 0.4.0-rc.1。
       MD5 与官方下载地址 ETag 一致（00e652baf72392c5d090cfe58744e813）。
 
 0.2.3-alpha.3  (2026-11-28)
@@ -31,6 +31,18 @@ SHA512  ASvnfqTY2VoFKnidUtWN8zLTvBj7wEJXanTY4a0SdN1tliLgePPkw94BHNAHvv2aekex0rYn
       整个 0.2.3 系列未发布正式版即被 0.3.0 取代。
 
 =================== 正式通道 ==============================
+
+================================================================
+0.4.0-rc.1  (2026-12-26)
+================================================================
+文件名  deepseek-harness-0.4.0-rc.1-win-x64.exe
+大小    313304568
+
+MD5     920b5bcb7902928b17d781b35a1c1400
+SHA256  7c958eaca7f116af43b3a22cfefa0f432dbddcbb7db39c7ac277cfe906792a24
+SHA512  eswAw7EoxHDXS002MVh/NzZAjfIYPGiaDCxJ3ElzQepsGsalbQHPbVnB/dsrl9Q9tGTtXZGaHKFR2yR52FpKVQ==
+
+说明：stagingPercentage=100（全量），dsh-latest ETag 与 MD5 一致（920b5bcb…1400）。
 
 ================================================================
 0.3.0-rc.5  (2026-12-23)
