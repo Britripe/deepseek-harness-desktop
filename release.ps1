@@ -307,7 +307,7 @@ if (Test-Path $local) {
 
 if ($needDownload) {
     Write-Step "下载 $($official.Url)"
-    & curl.exe @curlProxyArgs -L --fail --retry 3 --retry-delay 2 -o $local $official.Url
+    & curl.exe @curlProxyArgs --ssl-no-revoke -L --fail --retry 5 --retry-all-errors --retry-delay 2 -o $local $official.Url
     if ($LASTEXITCODE -ne 0) { throw "下载失败，curl 退出码 $LASTEXITCODE" }
     Write-Step '校验下载结果 sha512…'
     if (-not (Test-AssetHash -Path $local -ExpectedBase64 $official.Sha512)) {
@@ -375,15 +375,22 @@ Write-Step "上传资产 $($official.FileName)（$([math]::Round($localSize / 1M
 
 # 用 curl 流式上传，避免大文件走 Invoke-RestMethod 的内存缓冲
 $uploadUrl = ($existing.upload_url -replace '\{.*$', '') + "?name=" + [uri]::EscapeDataString($official.FileName)
-& curl.exe @curlProxyArgs --fail --retry 3 --retry-delay 3 --progress-bar `
-    -X POST `
-    -H "Authorization: Bearer $Token" `
-    -H 'Accept: application/vnd.github+json' `
-    -H 'X-GitHub-Api-Version: 2022-11-28' `
-    -H "User-Agent: $UserAgent" `
-    -H 'Content-Type: application/vnd.microsoft.portable-executable' `
-    --data-binary "@$local" `
+$uploadArgs = @(
+    '--ssl-no-revoke', '--fail', '--retry', '5', '--retry-all-errors', '--retry-delay', '3', '--progress-bar',
+    '-X', 'POST',
+    '-H', "Authorization: Bearer $Token",
+    '-H', 'Accept: application/vnd.github+json',
+    '-H', 'X-GitHub-Api-Version: 2022-11-28',
+    '-H', "User-Agent: $UserAgent",
+    '-H', 'Content-Type: application/vnd.microsoft.portable-executable',
+    '--data-binary', "@$local",
     $uploadUrl
+)
+& curl.exe @curlProxyArgs @uploadArgs
+if ($LASTEXITCODE -ne 0 -and $curlProxyArgs.Count -gt 0) {
+    Write-Warn "经代理上传失败（curl 退出码 $LASTEXITCODE），改用直连重试…"
+    & curl.exe @uploadArgs
+}
 if ($LASTEXITCODE -ne 0) { throw "资产上传失败，curl 退出码 $LASTEXITCODE" }
 
 Write-Host ''
