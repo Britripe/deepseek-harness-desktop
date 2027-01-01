@@ -108,8 +108,18 @@ $env:GH_TOKEN = 'ghp_xxx'
 
 | 版本 | 发布日期 | 安装包 | 大小 | Release |
 | --- | --- | --- | --- | --- |
+| 0.4.1-alpha.1 | 2026-12-29 | `deepseek-harness-0.4.1-alpha.1-win-x64.exe` | 299.1 MiB | [v0.4.1-alpha.1](https://github.com/Britripe/deepseek-harness-desktop/releases/tag/v0.4.1-alpha.1) |
 | 0.4.0-alpha.1 | 2026-12-23 | `deepseek-harness-0.4.0-alpha.1-win-x64.exe` | 298.5 MiB | [v0.4.0-alpha.1](https://github.com/Britripe/deepseek-harness-desktop/releases/tag/v0.4.0-alpha.1) |
 | 0.2.3-alpha.3 | 2026-11-28 | `deepseek-harness-0.2.3-alpha.3-win-x64.exe` | 313.3 MiB | [v0.2.3-alpha.3](https://github.com/Britripe/deepseek-harness-desktop/releases/tag/v0.2.3-alpha.3) |
+
+### `0.4.1-alpha.1` 校验值
+
+```
+大小    313638304
+MD5     32e9712266c3817e67e08246ea6f982f
+SHA256  2edc076601cde46588ee3ddee66a95a4ffee922c6024e30209a08cfb4434fc61
+SHA512  yHfvSULQ7LdMuwCmP2XJSi5NIQfPGYMTr/EddCQ46YGD3YJv1xXiNAi1oeAGOAyry5Gpmy6NQpvBo1y7PtCAkA==
+```
 
 ### `0.4.0-alpha.1` 校验值
 
@@ -130,7 +140,7 @@ SHA512  ASvnfqTY2VoFKnidUtWN8zLTvBj7wEJXanTY4a0SdN1tliLgePPkw94BHNAHvv2aekex0rYn
 ```
 
 > ⚠️ alpha 是预览版：功能与接口可能随时变更，稳定性不保证，**不建议用于生产或日常使用**。
-> 官方安装包地址：<https://download.deepseek.com/dsh-desk/bin/win-x64/deepseek-harness-0.4.0-alpha.1-win-x64.exe>
+> 官方安装包地址：<https://download.deepseek.com/dsh-desk/bin/win-x64/deepseek-harness-0.4.1-alpha.1-win-x64.exe>
 
 > **未归档的中间版本**（归档时官方安装包已被后续版本覆盖、不再提供独立下载）：
 >
@@ -140,7 +150,7 @@ SHA512  ASvnfqTY2VoFKnidUtWN8zLTvBj7wEJXanTY4a0SdN1tliLgePPkw94BHNAHvv2aekex0rYn
 > - **整个 0.2.3 系列**（alpha.1 ～ alpha.4，2026-11-22 ～ 12-05）—— 未发布正式版即被 0.3.0 取代；alpha.2 / alpha.3 曾有桌面端安装包，alpha.4 只有 CLI
 > - `0.3.0-alpha.1`（2026-12-11）—— 仅 CLI/npm，无桌面端安装包
 > - `0.4.0-alpha.2`、`0.4.0-alpha.3`（2026-12-26）—— 未单独归档
-> - `0.4.1-alpha.1`（2026-12-29）—— 未单独归档
+> - `0.4.1-alpha.2`（2027-01-01）—— 无桌面端安装包（仅 CLI）
 
 > **关于历史分阶段发布的说明**：部分版本发布初期为 10%～30% 分阶段发布（如 `0.2.2-rc.3`、`0.3.0-rc.1`、
 > `0.3.0-rc.3`），`dsh-latest` 的 ETag 与归档文件 MD5 均已核对一致，已验证。
