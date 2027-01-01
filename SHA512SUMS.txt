@@ -5,6 +5,19 @@ DeepSeek Harness 桌面版 · Windows x64 · 官方安装包校验值
 
 =================== 预发布 / ALPHA 通道 ===================
 
+0.4.1-alpha.1  (2026-12-29)
+----------------------------------------------------------------
+文件名  deepseek-harness-0.4.1-alpha.1-win-x64.exe
+大小    313638304
+
+MD5     32e9712266c3817e67e08246ea6f982f
+SHA256  2edc076601cde46588ee3ddee66a95a4ffee922c6024e30209a08cfb4434fc61
+SHA512  yHfvSULQ7LdMuwCmP2XJSi5NIQfPGYMTr/EddCQ46YGD3YJv1xXiNAi1oeAGOAyry5Gpmy6NQpvBo1y7PtCAkA==
+
+说明：0.4.1 系列首个 alpha 预览版，仅发布在官方 nightly 路径，
+      未进入任何自动更新通道；正式版仍为 0.4.0-rc.2。
+      MD5 与官方下载地址 ETag 一致（32e9712266c3817e67e08246ea6f982f）。
+
 0.4.0-alpha.1  (2026-12-23)
 ----------------------------------------------------------------
 文件名  deepseek-harness-0.4.0-alpha.1-win-x64.exe
